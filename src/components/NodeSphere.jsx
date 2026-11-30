@@ -132,6 +132,7 @@ export function NodeSphere() {
       project(inner, pInner, RI, -ryO * 1.6 + 0.8, rxO * -0.7, cx, cy);
 
       // halo central
+      if (!Number.isFinite(cx + cy + base) || base <= 0) { if (running && !reduce) raf = requestAnimationFrame(frame); return; }
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, base * 1.25);
       g.addColorStop(0, `rgba(0,120,255,${0.14 * fade})`);
       g.addColorStop(1, "rgba(0,120,255,0)");
@@ -151,6 +152,7 @@ export function NodeSphere() {
 
     const onMove = (e) => {
       const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height) return; // canvas sin tamaño (vista cambiando): evitaría NaN
       mouse.px = e.clientX - r.left; mouse.py = e.clientY - r.top;
       mouse.x = (mouse.px / r.width) * 2 - 1; mouse.y = (mouse.py / r.height) * 2 - 1;
       kick();
