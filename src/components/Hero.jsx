@@ -45,8 +45,7 @@ export function Hero() {
         </p>
 
         <div className="gx-fade mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "1450ms" }}>
-          <a href="#comunidad"
-            className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#01020A] transition hover:shadow-[0_0_40px_-6px_rgba(0,120,255,.8)]">
+          <a href="#comunidad" data-skip-forge            className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#01020A] transition hover:shadow-[0_0_40px_-6px_rgba(0,120,255,.8)]">
             Unirse a GexClub
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </a>

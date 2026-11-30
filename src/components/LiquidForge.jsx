@@ -319,7 +319,29 @@ function createForge({ canvas, stage, track, onStage, onProgress }) {
   const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 
   let target = 0, current = 0, visible = false, raf = 0, lastStage = -1, tick = 0;
+  let skipForge = false;
   const readScroll = () => { const r = track.getBoundingClientRect(); target = clamp(-r.top / (r.height - innerHeight)); };
+  const onSkipClick = (e) => {
+    const el = e.target && typeof e.target.closest === "function" ? e.target.closest("[data-skip-forge]") : null;
+    if (!el) return;
+    const targetEl = document.getElementById("comunidad");
+    if (!targetEl) return;
+    e.preventDefault();
+    const startY = window.scrollY;
+    const endY = targetEl.getBoundingClientRect().top + window.scrollY - 12;
+    const duration = 260;
+    const start = performance.now();
+    skipForge = true;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      window.scrollTo(0, startY + (endY - startY) * ease);
+      if (t < 1) requestAnimationFrame(step);
+      else { skipForge = false; readScroll(); current = target; }
+    };
+    requestAnimationFrame(step);
+  };
+  document.addEventListener("click", onSkipClick, true);
   addEventListener("scroll", readScroll, { passive: true }); readScroll(); current = target;
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(stage);
 
@@ -328,7 +350,8 @@ function createForge({ canvas, stage, track, onStage, onProgress }) {
     raf = requestAnimationFrame(frame);
     if (!visible) return;
     const time = reduce ? 0 : clock.getElapsedTime();
-    current += (target - current) * (reduce ? 1 : 0.085);
+    if (skipForge) { readScroll(); current = target; }
+    else current += (target - current) * (reduce ? 1 : 0.085);
     const P = current * TOTAL;
 
     /* Tramo del logo: formar (0–0.38), sostener (0.38–0.62) y volver a la gota. */
@@ -359,6 +382,7 @@ function createForge({ canvas, stage, track, onStage, onProgress }) {
   return () => {
     cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
     removeEventListener("scroll", readScroll);
+    document.removeEventListener("click", onSkipClick, true);
     scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     Object.values(M).forEach((m) => m.dispose()); liquid.dispose(); logoMat.dispose(); glowTex.dispose(); envTex.dispose(); pmrem.dispose();
     renderer.dispose();

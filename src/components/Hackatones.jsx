@@ -6,8 +6,7 @@ import {
 import { PAST_EDITION } from "../data";
 import { Eyebrow, GiantWord, isPlaceholder, Ph, Reveal, SpotCard } from "./Primitives";
 
-const FORMSPREE_ENDPOINT = (import.meta.env.VITE_FORMSPREE_ENDPOINT || "").trim();
-const hasFormspreeEndpoint = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(FORMSPREE_ENDPOINT);
+import { isValidEmail, subscribe, subscribeProvider } from "../lib/subscribe";
 
 /* ───────────────────────── HACKATONES ───────────────────────── */
 
@@ -38,29 +37,21 @@ function AlertForm() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!isValidEmail(email.trim())) {
       setErrorText("Revisa el formato del correo.");
       setStatus("error");
       return;
     }
-    if (!hasFormspreeEndpoint) {
+    if (!subscribeProvider) {
       setStatus("config");
       return;
     }
 
     setStatus("sending");
-    try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ email, _subject: "Nueva alerta GexClub" }),
-      });
-      if (!res.ok) throw new Error(`Formspree respondió ${res.status}`);
-      setStatus("done");
-    } catch {
-      setErrorText("No se pudo guardar el correo. Inténtalo de nuevo.");
-      setStatus("error");
-    }
+    const result = await subscribe(email);
+    if (result.ok) { setStatus("done"); return; }
+    setErrorText("No se pudo guardar el correo. Inténtalo de nuevo.");
+    setStatus("error");
   };
 
   if (status === "done")
@@ -75,9 +66,9 @@ function AlertForm() {
     return (
       <div className="rounded-2xl border border-dashed border-amber-400/40 bg-amber-400/[.05] px-5 py-4 text-sm text-amber-200/90" role="status">
         <Ph className="mono text-[11px] uppercase tracking-widest">
-          [ CONFIGURAR: VITE_FORMSPREE_ENDPOINT en .env.local ]
+          [ CONFIGURAR: VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en .env.local ]
         </Ph>
-        <p className="mt-2 text-white/60">El formulario está listo; falta el endpoint real de Formspree para enviar.</p>
+        <p className="mt-2 text-white/60">El formulario está listo; falta conectar la base de datos de suscriptores (o, como respaldo, Formspree).</p>
       </div>
     );
 
@@ -98,6 +89,9 @@ function AlertForm() {
       </div>
       <p className={`mt-2 text-xs ${status === "error" ? "text-red-300/80" : "text-white/35"}`}>
         {status === "error" ? errorText : status === "sending" ? "Guardando tu correo…" : "Sin spam. Un solo correo cuando haya nueva convocatoria."}
+      </p>
+      <p className="mt-1 text-[11px] leading-relaxed text-white/30">
+        Usamos tu correo solo para avisarte de hackatones de GexClub (Ley 1581 de 2012). Cada correo trae un enlace para darte de baja.
       </p>
     </form>
   );

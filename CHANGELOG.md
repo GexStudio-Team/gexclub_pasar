@@ -2,6 +2,25 @@
 
 Registro de cambios de GexClub v2. Las marcas de tiempo están en zona horaria `America/Bogota`.
 
+## [Unreleased] — 2026-11-30 America/Bogota
+
+### Perfiles de fundadores y avisos por correo
+
+| Tipo | Qué | Por qué |
+| --- | --- | --- |
+| `feat` | Se agregaron las secciones Equipo y Contacto (iniciadas por opencode) y la vista `FounderPage` con los perfiles de Duvan Altamar (`#duvan-altamar`, con foto y video de presentación) y Brandon Carranza (`#brandon-carranza`, con su actividad en GitHub). El contenido viene de `main-web/src/lib/content.js`. | Llevar a la v2 las páginas internas de los fundadores del sitio oficial, con la paleta del logo. |
+| `feat` | El botón "Unirse" salta la animación de La forja (`data-skip-forge`). Se restauraron los estilos del botón del menú, que se habían perdido. | Pedido del usuario. |
+| `feat` | Base de suscriptores en Supabase (`supabase/schema.sql`), `src/lib/subscribe.js`, baja con `?baja=<token>`, plantilla `emails/nuevo-hackaton.html` y `scripts/notificar-hackaton.mjs` para enviar con Brevo. Formspree queda de respaldo. | Guardar los correos y avisar a todos cuando se abra un hackatón (ADR-005). |
+
+### Verificación
+
+| Prueba | Resultado |
+| --- | --- |
+| `npm run build` | Correcto, sin avisos. |
+| Render en servidor de `FounderPage` (2 perfiles) y `Equipo` | Sin errores; enlaces `#equipo` y entre perfiles correctos. |
+| `node scripts/notificar-hackaton.mjs` sin configurar | Termina con el mensaje de qué falta, sin enviar nada. |
+| Navegador | No verificado: no se pudo levantar el servidor local en esta sesión. |
+
 ## [Unreleased] — 2026-11-27 07:05 America/Bogota
 
 ### Entrega para otra máquina

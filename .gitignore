@@ -4,3 +4,5 @@ dist/
 *.local
 .claude/
 forja-logo.html
+.env.notify
+emails/vista-previa.html

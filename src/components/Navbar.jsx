@@ -48,6 +48,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href="#comunidad"
+            data-skip-forge
             className="group hidden items-center gap-1.5 rounded-full bg-[#0078FF] px-4 py-2 text-[13px] font-medium text-white transition hover:bg-[#2f9bff] sm:flex"
           >
             Unirse <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -71,7 +72,7 @@ export function Navbar() {
               {label} <ArrowRight className="h-4 w-4 text-white/30" />
             </a>
           ))}
-          <a href="#comunidad" onClick={() => setOpen(false)}
+          <a href="#comunidad" data-skip-forge onClick={() => setOpen(false)}
             className="mt-1 flex items-center justify-center gap-2 rounded-2xl bg-[#0078FF] px-4 py-3 font-medium text-white">
             Unirse a GexClub
           </a>
