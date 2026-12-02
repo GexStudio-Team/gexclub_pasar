@@ -66,7 +66,7 @@ export function GiantWord({ text, speed = 0.25, fill = false, className = "" }) 
 export function Logo({ compact = false }) {
   const [imgOk, setImgOk] = useState(true);
   return (
-    <a href="#inicio" className="group flex items-center gap-2.5" aria-label="GexClub — inicio">
+    <a href="#inicio" className="group flex shrink-0 items-center gap-2.5" aria-label="GexClub — inicio">
       {imgOk ? (
         <img src={BRAND.logoMark} alt="" onError={() => setImgOk(false)} className="h-7 w-7 rounded-md object-cover" />
       ) : (

@@ -11,10 +11,17 @@ import { Hackatones } from "./components/Hackatones";
 import { Hero } from "./components/Hero";
 import { LiquidForge } from "./components/LiquidForge";
 import { Navbar } from "./components/Navbar";
+import { AboutView } from "./views/AboutView";
+import { GexOSView } from "./views/GexOSView";
+import { ProjectView, ProjectsView, projectBySlug } from "./views/ProjectsView";
 
 /* ───────────────────────── RUTAS POR HASH ─────────────────────────
- * #duvan-altamar o #brandon-carranza abren el perfil del fundador.
- * Cualquier otro hash (#equipo, #hackatones…) muestra la página principal y baja a esa sección.
+ * Vistas ocultas (no son secciones del landing; se abren desde botones en las tarjetas):
+ *   #duvan-altamar, #brandon-carranza   perfil del fundador
+ *   #proyectos, #proyecto-<slug>        vault de proyectos y ficha de cada uno
+ *   #gexos                              terminal GEX_OS
+ *   #nosotros, #faq                     sobre nosotros, comunidad y preguntas frecuentes
+ * Cualquier otro hash (#equipo, #hackatones…) muestra el landing y baja a esa sección.
  */
 const readHash = () => decodeURIComponent(window.location.hash.replace(/^#/, ""));
 
@@ -28,24 +35,38 @@ function useHash() {
   return hash;
 }
 
+function resolveView(hash) {
+  const member = founderBySlug(hash);
+  if (member) return <FounderPage member={member} />;
+  if (hash === "proyectos") return <ProjectsView />;
+  if (hash.startsWith("proyecto-")) {
+    const project = projectBySlug(hash.slice("proyecto-".length));
+    if (project) return <ProjectView key={project.slug} project={project} />;
+  }
+  if (hash === "gexos") return <GexOSView />;
+  if (hash === "nosotros" || hash === "faq") return <AboutView key={hash} focus={hash === "faq" ? "faq" : null} />;
+  return null;
+}
+
 /* ───────────────────────── APP ───────────────────────── */
 
 export default function GexClubV2() {
   const hash = useHash();
-  const member = founderBySlug(hash);
+  const view = resolveView(hash);
+  const isView = Boolean(view);
 
-  // Al volver de un perfil, la sección del hash aún no existía: se baja a ella después de montar.
-  const [wasProfile, setWasProfile] = useState(Boolean(member));
+  // Al volver de una vista oculta, la sección del hash aún no existía: se baja a ella después de montar.
+  const [wasView, setWasView] = useState(isView);
   useEffect(() => {
-    if (member) { setWasProfile(true); return; }
-    if (!wasProfile) return;
-    setWasProfile(false);
+    if (isView) { setWasView(true); return; }
+    if (!wasView) return;
+    setWasView(false);
     requestAnimationFrame(() => {
       const el = hash && document.getElementById(hash);
       if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
       else window.scrollTo(0, 0);
     });
-  }, [member, hash, wasProfile]);
+  }, [isView, hash, wasView]);
 
   return (
     <div className="gx relative min-h-screen overflow-x-clip bg-[#01020A] text-white antialiased">
@@ -55,10 +76,8 @@ export default function GexClubV2() {
         <div className="absolute bottom-0 right-0 h-[400px] w-[500px] rounded-full bg-[#9DB8FF]/[.025] blur-[140px]" />
       </div>
 
-      <Navbar key={member ? "perfil" : "inicio"} />
-      {member ? (
-        <FounderPage member={member} />
-      ) : (
+      <Navbar key={isView ? "vista" : "inicio"} />
+      {isView ? view : (
         <main className="relative">
           <Hero />
           <GiantWord text="GEXCLUB" speed={0.28} className="-mt-[4vw]" />

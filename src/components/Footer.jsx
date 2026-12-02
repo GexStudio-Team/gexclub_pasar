@@ -15,7 +15,10 @@ export function Footer() {
           {NAV.map(({ id, label }) => (
             <a key={id} href={`#${id}`} className="text-white/45 transition hover:text-white">{label}</a>
           ))}
-          <a href={LINKS.contacto} className="text-white/45 transition hover:text-white">Contacto y alianzas</a>
+          <a href="#nosotros" className="text-white/45 transition hover:text-white">Sobre nosotros</a>
+          <a href="#proyectos" className="text-white/45 transition hover:text-white">Proyectos</a>
+          <a href="#gexos" className="text-white/45 transition hover:text-white">GEX_OS</a>
+          <a href="#faq" className="text-white/45 transition hover:text-white">Preguntas frecuentes</a>
           <a href={LINKS.email} className="text-white/45 transition hover:text-white">Correo</a>
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-white/45 transition hover:text-white">GitHub</a>
         </div>

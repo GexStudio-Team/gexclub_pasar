@@ -143,11 +143,11 @@ function FounderProfile({ member }) {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-3">
-        <a href="https://gexclub.novatechdevelopment.com/gexos/" target="_blank" rel="noreferrer"
+        <a href="#gexos"
           className="group inline-flex items-center gap-2 rounded-full bg-[#0078FF] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#2f9bff]">
           <Terminal className="h-4 w-4" /> Abrir GEX_OS <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
-        <a href="https://gexclub.novatechdevelopment.com/projects/" target="_blank" rel="noreferrer"
+        <a href="#proyectos"
           className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-white/85 transition hover:border-white/30">
           Ver el vault de proyectos <ArrowUpRight className="h-4 w-4" />
         </a>

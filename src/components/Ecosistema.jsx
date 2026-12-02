@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from "react";
-import { Cpu, Gamepad2, Palette, Users } from "lucide-react";
+import { Cpu, FolderGit2, Gamepad2, Palette, Terminal, Users } from "lucide-react";
 import { BRAND } from "../data";
 import { Eyebrow, Reveal, SpotCard } from "./Primitives";
+import { ViewLink } from "../views/SubPage";
 
 /* ───────────────────────── SCROLLYTELLING TEXT ───────────────────────── */
 
@@ -68,7 +69,7 @@ function CodeLines() {
   );
 }
 
-function Pillar({ code, icon: Icon, title, desc, tags, children, className = "", delay = 0 }) {
+function Pillar({ code, icon: Icon, title, desc, tags, actions, children, className = "", delay = 0 }) {
   return (
     <Reveal delay={delay} className={className}>
       <SpotCard className="flex h-full flex-col justify-between gap-8 p-7 sm:p-8">
@@ -87,6 +88,7 @@ function Pillar({ code, icon: Icon, title, desc, tags, children, className = "",
               <span key={t} className="mono rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] uppercase tracking-wider text-white/50">{t}</span>
             ))}
           </div>
+          {actions && <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[.06] pt-5">{actions}</div>}
         </div>
       </SpotCard>
     </Reveal>
@@ -106,13 +108,18 @@ export function Ecosistema() {
           <Pillar className="md:col-span-4 md:row-span-2" code="P.01" icon={Gamepad2}
             title="Desarrollo de Videojuegos"
             desc="De la idea al prototipo jugable: mecánicas, motores, narrativa y game jams donde cada fin de semana nace un mundo nuevo."
-            tags={["Unity", "Godot", "Game Jams", "Pixel Art"]}>
+            tags={["Unity", "Godot", "Game Jams", "Pixel Art"]}
+            actions={<ViewLink href="#proyecto-snake-love2d" icon={Gamepad2}>Ver un juego del vault</ViewLink>}>
             <PixelGrid />
           </Pillar>
           <Pillar className="md:col-span-2" code="P.02" icon={Cpu} delay={80}
             title="Ingeniería & Software"
             desc="Web, apps, IA y buenas prácticas. Código real, revisiones reales."
-            tags={["Web", "IA", "Git"]}>
+            tags={["Web", "IA", "Git"]}
+            actions={<>
+              <ViewLink href="#proyectos" icon={FolderGit2}>Ver proyectos</ViewLink>
+              <ViewLink href="#gexos" icon={Terminal}>GEX_OS</ViewLink>
+            </>}>
             <CodeLines />
           </Pillar>
           <Pillar className="md:col-span-2" code="P.03" icon={Palette} delay={160}
@@ -128,7 +135,11 @@ export function Ecosistema() {
           <Pillar className="md:col-span-6" code="P.04" icon={Users} delay={100}
             title="Comunidad Juvenil"
             desc="Mentorías, retos, hackatones y amistades que empiezan en un canal de voz y terminan en un proyecto. Para todas las edades, sin requisitos previos."
-            tags={["Mentorías", "Retos", "Hackatones", "Talleres"]}>
+            tags={["Mentorías", "Retos", "Hackatones", "Talleres"]}
+            actions={<>
+              <ViewLink href="#nosotros" icon={Users}>Conoce más sobre nosotros</ViewLink>
+              <ViewLink href="#faq">Preguntas frecuentes</ViewLink>
+            </>}>
             <div className="flex items-center gap-4" aria-hidden>
               <div className="flex -space-x-2">
                 {["#0078FF", "#6018F0", "#9DB8FF", "#ffffff", "#1848F0"].map((c, i) => (

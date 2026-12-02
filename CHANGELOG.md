@@ -2,6 +2,24 @@
 
 Registro de cambios de GexClub v2. Las marcas de tiempo están en zona horaria `America/Bogota`.
 
+## [Unreleased] — 2026-12-02 America/Bogota
+
+### Contenido del sitio oficial como vistas ocultas
+
+| Tipo | Qué | Por qué |
+| --- | --- | --- |
+| `feat` | Vault de proyectos (`#proyectos`, con filtros) y ficha de cada proyecto (`#proyecto-<slug>`): GEX_OS, NovaVice OS97, CodeQuest y Snake Love2D, con desarrollador y repositorio. | El sitio oficial tiene `/projects`; la v2 no mostraba el desarrollo tecnológico del equipo. |
+| `feat` | Terminal GEX_OS (`#gexos`) con los comandos del original, `open <slug>` para abrir fichas y un comando `hackathon` que muestra el estado real (sin convocatorias abiertas). | Portar `/gexos` respetando la regla de no mostrar hackatones activos. |
+| `feat` | Vista Nosotros (`#nosotros`): quiénes somos, misión, visión, filosofía, valores, manifiesto, comunidad en detalle (video y red de pares) y preguntas frecuentes (`#faq`). | Reúne `/about`, `/community` y `/faq` del sitio oficial. |
+| `feat` | Accesos discretos en las tarjetas del bento (Videojuegos, Software y Comunidad), en el perfil del fundador y en el footer. El landing no cambia de largo ni el menú gana entradas. | Pedido del usuario: secciones ocultas a las que se entra desde un botón. |
+
+### Verificación
+
+| Prueba | Resultado |
+| --- | --- |
+| `npm run build` | Correcto, sin avisos. |
+| Navegador (`localhost:5173`) | Las seis vistas cargan; `neofetch`, `hackathon` y `open codequest` funcionan; volver a `#ecosistema` baja a la sección; consola sin errores. |
+
 ## [Unreleased] — 2026-11-30 America/Bogota
 
 ### Perfiles de fundadores y avisos por correo

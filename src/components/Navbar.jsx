@@ -25,7 +25,7 @@ export function Navbar() {
   return (
     <header className="gx-fade fixed inset-x-0 top-4 z-50 flex justify-center px-4" style={{ animationDelay: "100ms" }}>
       <nav
-        className={`flex w-full max-w-3xl items-center justify-between gap-4 rounded-full border px-3 py-2 pl-5 backdrop-blur-xl transition-all duration-500 ${
+        className={`flex w-full max-w-[52rem] items-center justify-between gap-6 lg:gap-10 rounded-full border px-3 py-2 pl-5 backdrop-blur-xl transition-all duration-500 ${
           scrolled ? "border-white/10 bg-[#080A16]/70 shadow-[0_8px_40px_-12px_rgba(0,0,0,.8)]" : "border-white/[.06] bg-white/[.03]"
         }`}
       >
@@ -35,7 +35,7 @@ export function Navbar() {
             <li key={id}>
               <a
                 href={`#${id}`}
-                className={`relative rounded-full px-4 py-2 text-[13px] transition-colors ${
+                className={`relative rounded-full px-3 py-2 text-[13px] lg:px-4 transition-colors ${
                   active === id ? "text-white" : "text-white/50 hover:text-white/85"
                 }`}
               >
